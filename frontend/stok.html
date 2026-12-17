@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stok & Restock — UMKM POS</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar-slot" class="sidebar"></aside>
+    <main id="main-slot" class="main-content">
+      <div class="page-header">
+        <div>
+          <h2>Monitoring Stok & Restock</h2>
+          <p>Pantau stok menipis, tambah persediaan (restock), dan lihat log mutasi otomatis.</p>
+        </div>
+        <span id="low-count" class="badge badge-danger" style="font-size:13px;padding:6px 12px;">Memuat...</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card table-wrap">
+          <h3 style="font-size:15px;margin-bottom:12px;">Daftar Persediaan Barang</h3>
+          <table>
+            <thead><tr><th>SKU</th><th>Produk</th><th>Status Stok</th><th>Aksi</th></tr></thead>
+            <tbody id="stok-tbody"></tbody>
+          </table>
+        </div>
+        <div class="card table-wrap">
+          <h3 style="font-size:15px;margin-bottom:12px;">Riwayat Mutasi Stok (Terbaru)</h3>
+          <table>
+            <thead><tr><th>Waktu</th><th>Produk</th><th>Mutasi</th><th>Perubahan</th><th>Keterangan</th></tr></thead>
+            <tbody id="log-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="restock-modal" class="modal-backdrop">
+    <div class="card modal-card">
+      <h3 style="margin-bottom:6px;">Restock Produk</h3>
+      <p id="r-prod-name" style="color:#64748b;font-size:13px;margin-bottom:14px;"></p>
+      <form id="restock-form">
+        <input type="hidden" id="r-prod-id">
+        <div class="form-group"><label>Jumlah Tambahan Stok</label><input id="r-qty" class="input" type="number" min="1" required></div>
+        <div class="form-group"><label>Catatan</label><input id="r-note" class="input" required></div>
+        <div style="display:flex;gap:8px;margin-top:16px;">
+          <button type="button" id="btn-close-restock" class="btn btn-outline btn-block">Batal</button>
+          <button type="submit" class="btn btn-primary btn-block">Simpan Restock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth-guard.js"></script>
+  <script src="/js/stok.js"></script>
+</body>
+</html>
