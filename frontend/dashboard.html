@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — UMKM POS</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar-slot" class="sidebar"></aside>
+    <main id="main-slot" class="main-content">
+      <div class="page-header">
+        <div>
+          <h2>Dashboard Hari Ini</h2>
+          <p id="dash-date">Memuat ringkasan...</p>
+        </div>
+        <a href="/kasir.html" class="btn btn-primary">+ Buka Transaksi Kasir</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="card"><div class="kpi-label">Omzet Penjualan Hari Ini</div><div id="kpi-rev" class="kpi-value">Rp0</div></div>
+        <div class="card"><div class="kpi-label">Jumlah Transaksi</div><div id="kpi-trx" class="kpi-value">0</div></div>
+        <div class="card"><div class="kpi-label">Pengeluaran Hari Ini</div><div id="kpi-exp" class="kpi-value">Rp0</div></div>
+        <div class="card"><div class="kpi-label">Selisih Laba Hari Ini</div><div id="kpi-profit" class="kpi-value">Rp0</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="font-size:15px;margin-bottom:8px;">Tren Penjualan 7 Hari Terakhir</h3>
+          <div id="chart-7days" class="bar-chart"></div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:15px;margin-bottom:10px;">Peringatan Stok Menipis (≤ 5)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Produk</th><th>SKU</th><th>Status</th></tr></thead>
+              <tbody id="low-stock-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth-guard.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

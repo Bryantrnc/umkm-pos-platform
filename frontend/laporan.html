@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan & Backup — UMKM POS</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar-slot" class="sidebar"></aside>
+    <main id="main-slot" class="main-content">
+      <div class="page-header">
+        <div>
+          <h2>Laporan Penjualan, Laba & Backup DB</h2>
+          <p id="rep-range">Ringkasan penghasilan vs pengeluaran per periode (Khusus Admin).</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btn-backup" class="btn btn-outline">Unduh Backup (.json)</button>
+          <label class="btn btn-outline" style="cursor:pointer;">
+            Restore (.json)
+            <input id="restore-file" type="file" accept=".json" style="display:none;">
+          </label>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px;">
+        <select id="rep-period" style="width:auto;">
+          <option value="daily">Harian</option>
+          <option value="weekly">Mingguan (7 Hari)</option>
+          <option value="monthly">Bulanan</option>
+        </select>
+        <input id="rep-date" class="input" type="date" style="width:auto;">
+        <button id="btn-load-rep" class="btn btn-primary">Terapkan Filter</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="card"><div class="kpi-label">Total Penghasilan (Omzet)</div><div id="rep-rev" class="kpi-value">Rp0</div></div>
+        <div class="card"><div class="kpi-label">Total Pengeluaran</div><div id="rep-exp" class="kpi-value">Rp0</div></div>
+        <div class="card"><div class="kpi-label">Selisih Laba Sederhana</div><div id="rep-profit" class="kpi-value">Rp0</div></div>
+        <div class="card"><div class="kpi-label">Volume Transaksi</div><div id="rep-trx" class="kpi-value">0</div></div>
+      </div>
+
+      <div class="card table-wrap">
+        <h3 style="font-size:15px;margin-bottom:12px;">Riwayat Transaksi Penjualan</h3>
+        <table>
+          <thead><tr><th>No. Invoice</th><th>Waktu</th><th>Kasir</th><th>Item & Metode</th><th>Total</th><th>Aksi</th></tr></thead>
+          <tbody id="rep-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div id="detail-modal" class="modal-backdrop">
+    <div class="card modal-card">
+      <h3 style="margin-bottom:10px;">Detail Transaksi</h3>
+      <div id="detail-body"></div>
+      <button id="btn-close-detail" class="btn btn-primary btn-block" style="margin-top:16px;">Tutup</button>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth-guard.js"></script>
+  <script src="/js/laporan.js"></script>
+</body>
+</html>
