@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produk & Kategori — UMKM POS</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar-slot" class="sidebar"></aside>
+    <main id="main-slot" class="main-content">
+      <div class="page-header">
+        <div>
+          <h2>Manajemen Produk & Kategori</h2>
+          <p>Kelola katalog harga jual dan stok awal produk UMKM (Khusus Admin).</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="btn-add-cat" class="btn btn-outline">+ Kategori</button>
+          <button id="btn-add-produk" class="btn btn-primary">+ Tambah Produk</button>
+        </div>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>SKU</th><th>Nama Produk</th><th>Kategori</th><th>Harga Jual</th><th>Stok</th><th>Aksi</th></tr></thead>
+          <tbody id="produk-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div id="produk-modal" class="modal-backdrop">
+    <div class="card modal-card">
+      <h3 id="modal-title" style="margin-bottom:14px;">Tambah Produk</h3>
+      <form id="produk-form">
+        <input type="hidden" id="p-id">
+        <div class="form-group"><label>SKU (Opsional)</label><input id="p-sku" class="input" placeholder="Misal: KOP-007"></div>
+        <div class="form-group"><label>Nama Produk</label><input id="p-name" class="input" required></div>
+        <div class="form-group"><label>Kategori</label><select id="p-cat" required></select></div>
+        <div class="form-group"><label>Harga Jual (Rp)</label><input id="p-price" class="input" type="number" min="0" required></div>
+        <div class="form-group"><label>Stok</label><input id="p-stock" class="input" type="number" min="0" required></div>
+        <div style="display:flex;gap:8px;margin-top:16px;">
+          <button type="button" id="btn-close-modal" class="btn btn-outline btn-block">Batal</button>
+          <button type="submit" class="btn btn-primary btn-block">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth-guard.js"></script>
+  <script src="/js/produk.js"></script>
+</body>
+</html>
