@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — UMKM POS</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="card login-card">
+      <div class="brand" style="border-bottom:none;padding:0;margin-bottom:18px;">
+        <div class="brand-icon">P</div>
+        <div>
+          <h1>UMKM POS Platform</h1>
+          <span>Sistem Kasir Web — MVP Satu Outlet</span>
+        </div>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input id="username" class="input" type="text" placeholder="Masukkan username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Kata Sandi</label>
+          <input id="password" class="input" type="password" placeholder="Masukkan kata sandi" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Masuk ke Sistem</button>
+      </form>
+
+      <div style="margin-top:18px;border-top:1px solid #e2e8f0;padding-top:14px;">
+        <p style="font-size:12px;color:#64748b;text-align:center;">Isi Cepat Akun Demo (Bcrypt Hash + RBAC):</p>
+        <div class="quick-login">
+          <button type="button" id="fill-admin" class="btn btn-outline btn-sm">Admin (Nada)</button>
+          <button type="button" id="fill-kasir" class="btn btn-outline btn-sm">Kasir (Bryan)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    document.getElementById('fill-admin').onclick = function () {
+      document.getElementById('username').value = 'admin';
+      document.getElementById('password').value = 'admin123';
+    };
+    document.getElementById('fill-kasir').onclick = function () {
+      document.getElementById('username').value = 'kasir';
+      document.getElementById('password').value = 'kasir123';
+    };
+    document.getElementById('login-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      try {
+        const res = await window.POSApi.request('/auth/login', {
+          method: 'POST',
+          body: {
+            username: document.getElementById('username').value,
+            password: document.getElementById('password').value
+          }
+        });
+        window.POSApi.setSession(res.token, res.user);
+        window.location.href = res.user.role === 'Kasir' ? '/kasir.html' : '/dashboard.html';
+      } catch (err) {
+        window.POSApi.toast(err.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>
