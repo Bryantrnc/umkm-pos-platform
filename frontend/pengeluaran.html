@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengeluaran Harian — UMKM POS</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar-slot" class="sidebar"></aside>
+    <main id="main-slot" class="main-content">
+      <div class="page-header">
+        <div>
+          <h2>Pengeluaran Harian & Master Kategori</h2>
+          <p>Catat biaya bahan baku/operasional harian untuk kalkulasi laba sederhana.</p>
+        </div>
+        <div class="card" style="padding:10px 16px;">
+          <small style="color:#64748b;">Total Pengeluaran (Filter):</small>
+          <strong id="exp-total" style="margin-left:8px;color:#dc2626;">Rp0</strong>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card">
+          <h3 style="font-size:15px;margin-bottom:12px;">Catat Pengeluaran Baru</h3>
+          <form id="exp-form">
+            <div class="form-group"><label>Tanggal</label><input id="exp-date" class="input" type="date" required></div>
+            <div class="form-group"><label>Kategori</label><select id="exp-cat" required></select></div>
+            <div class="form-group"><label>Keterangan</label><input id="exp-desc" class="input" placeholder="Contoh: Beli susu UHT 6 karton" required></div>
+            <div class="form-group"><label>Nominal (Rp)</label><input id="exp-amount" class="input" type="number" min="1" required></div>
+            <button type="submit" class="btn btn-primary btn-block">Simpan Pengeluaran</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:15px;margin-bottom:12px;">Master Kategori Pengeluaran</h3>
+          <form id="cat-form" style="display:flex;gap:8px;margin-bottom:14px;">
+            <input id="new-cat-name" class="input" placeholder="Nama kategori baru..." required>
+            <button type="submit" class="btn btn-outline">Tambah</button>
+          </form>
+          <div id="cat-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h3 style="font-size:15px;">Daftar Pengeluaran</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="f-start" class="input" type="date" style="width:auto;">
+            <span>s/d</span>
+            <input id="f-end" class="input" type="date" style="width:auto;">
+            <button id="btn-filter-exp" class="btn btn-outline btn-sm">Filter</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th>Nominal</th><th>Pencatat</th><th>Aksi</th></tr></thead>
+            <tbody id="exp-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth-guard.js"></script>
+  <script src="/js/pengeluaran.js"></script>
+</body>
+</html>
