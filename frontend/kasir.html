@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasir POS — UMKM POS</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar-slot" class="sidebar"></aside>
+    <main id="main-slot" class="main-content">
+      <div class="page-header">
+        <div>
+          <h2>Kasir Point of Sale</h2>
+          <p>Pilih produk, terima pembayaran, dan stok otomatis terpotong secara real-time.</p>
+        </div>
+      </div>
+
+      <div class="pos-grid">
+        <div>
+          <input id="search-input" class="input" type="search" placeholder="Cari nama produk atau SKU secara instan...">
+          <div id="cat-pills" class="pill-row"></div>
+          <div id="catalog-grid" class="catalog-grid"></div>
+        </div>
+
+        <div class="card cart-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 style="font-size:16px;">Keranjang Pesanan</h3>
+            <button id="btn-clear-cart" class="btn btn-outline btn-sm">Kosongkan</button>
+          </div>
+          <div id="cart-list" class="cart-items"></div>
+
+          <div style="border-top:1px solid #e2e8f0;padding-top:12px;">
+            <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:700;margin-bottom:12px;">
+              <span>Total Belanja</span>
+              <span id="cart-total">Rp0</span>
+            </div>
+
+            <div class="form-group">
+              <label>Metode Pembayaran</label>
+              <select id="pay-method">
+                <option value="Tunai">Tunai (Cash)</option>
+                <option value="QRIS">QRIS</option>
+                <option value="Transfer">Transfer Bank</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Nominal Bayar (Rp)</label>
+              <input id="paid-input" class="input" type="number" min="0" placeholder="0">
+            </div>
+
+            <div class="quick-cash">
+              <button type="button" class="btn btn-outline btn-sm" data-cash="exact">Pas</button>
+              <button type="button" class="btn btn-outline btn-sm" data-cash="20000">20rb</button>
+              <button type="button" class="btn btn-outline btn-sm" data-cash="50000">50rb</button>
+              <button type="button" class="btn btn-outline btn-sm" data-cash="100000">100rb</button>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:14px;">
+              <span>Kembalian</span>
+              <span id="change-display">Rp0</span>
+            </div>
+
+            <button id="btn-checkout" class="btn btn-primary btn-block">Proses & Simpan Transaksi</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="receipt-modal" class="modal-backdrop">
+    <div class="card modal-card">
+      <div id="receipt-body"></div>
+      <div style="display:flex;gap:8px;margin-top:18px;">
+        <button onclick="window.print()" class="btn btn-outline btn-block">Cetak Struk</button>
+        <button id="btn-close-receipt" class="btn btn-primary btn-block">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth-guard.js"></script>
+  <script src="/js/kasir.js"></script>
+</body>
+</html>
